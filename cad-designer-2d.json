@@ -189,6 +189,24 @@
         "Programmstart übernimmt den von Windows übergebenen Zeichnungspfad."
       ],
       "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cad-designer-2d-v1.3.22/CAD_Designer_2D_V1_3_22_Update.zip"
+    },
+    {
+      "app_id": "cad-designer-2d",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
+      "version": "1.3.24",
+      "sha256": "e681f0aa404aa25862a35b5d52976dc0dc6f6719238af4353305fdb9db179177",
+      "signatur_geprueft": false,
+      "installation_getestet": true,
+      "freigabedatum": "2026-12-01",
+      "aenderungen": [
+        "Automatische Maße sind beim Öffnen ausgeblendet und lassen sich über „Maße“ umschalten.",
+        "Beim Messen werden gefangene Kanten grün hervorgehoben und nach dem Klick orange fixiert."
+      ],
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cad-designer-2d-v1.3.24/CAD_Designer_2D_V1_3_24_Update.zip"
     }
   ]
 }

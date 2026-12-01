@@ -171,6 +171,24 @@
         "Neuer Button Messen: Abstand von Lochmitte und Lochrand zur gewählten Bauteilkante."
       ],
       "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cad-designer-2d-v1.3.21/CAD_Designer_2D_V1_3_21_Update.zip"
+    },
+    {
+      "app_id": "cad-designer-2d",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
+      "version": "1.3.22",
+      "sha256": "680a2d34fdeafc4f8d44f32c8a01c34d59c5c59ab35166ba36094112a425cf65",
+      "signatur_geprueft": false,
+      "installation_getestet": true,
+      "freigabedatum": "2026-12-01",
+      "aenderungen": [
+        "Eigene Messansicht für Punktabstände, Kanten und einzelne Objekte.",
+        "Programmstart übernimmt den von Windows übergebenen Zeichnungspfad."
+      ],
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cad-designer-2d-v1.3.22/CAD_Designer_2D_V1_3_22_Update.zip"
     }
   ]
 }

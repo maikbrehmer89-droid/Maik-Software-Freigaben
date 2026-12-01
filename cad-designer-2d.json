@@ -207,6 +207,24 @@
         "Beim Messen werden gefangene Kanten grün hervorgehoben und nach dem Klick orange fixiert."
       ],
       "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cad-designer-2d-v1.3.24/CAD_Designer_2D_V1_3_24_Update.zip"
+    },
+    {
+      "app_id": "cad-designer-2d",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
+      "version": "1.3.25",
+      "sha256": "6e670c17986dfef6318d107162a1a9dc9705072bd79475670a6b9e30fbf23335",
+      "signatur_geprueft": false,
+      "installation_getestet": true,
+      "freigabedatum": "2026-12-01",
+      "aenderungen": [
+        "Reduzierte Neuzeichnung der Zahlenfelder beim Zeichnen.",
+        "Neue Updatesicherungen im Ordner CAD-Update-Backups."
+      ],
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cad-designer-2d-v1.3.25/CAD_Designer_2D_V1_3_25_Update.zip"
     }
   ]
 }

@@ -154,6 +154,23 @@
         "Kontur schließen setzt Linienenden bei eindeutig zugeordneten Lücken bis 0,02 mm auf den passenden Endpunkt."
       ],
       "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cad-designer-2d-v1.3.13/CAD_Designer_2D_V1_3_13_Update.zip"
+    },
+    {
+      "app_id": "cad-designer-2d",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
+      "version": "1.3.21",
+      "sha256": "835ca6514896c1f280a2ebe23f8cc71bcbb903c63e25c70a83951e6c92033de4",
+      "signatur_geprueft": false,
+      "installation_getestet": true,
+      "freigabedatum": "2026-12-01",
+      "aenderungen": [
+        "Neuer Button Messen: Abstand von Lochmitte und Lochrand zur gewählten Bauteilkante."
+      ],
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cad-designer-2d-v1.3.21/CAD_Designer_2D_V1_3_21_Update.zip"
     }
   ]
 }

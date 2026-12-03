@@ -1,0 +1,95 @@
+name: CAD Designer 2D 1.3.28 test and release
+on:
+  push:
+    branches: ['release/cad-1.3.28']
+    paths: ['.github/workflows/publish-cad-1.3.28.yml']
+permissions:
+  contents: read
+concurrency:
+  group: cad-designer-2d-1-3-28
+  cancel-in-progress: false
+env:
+  CAD_ZIP: CAD_Designer_2D_V1_3_28_Update.zip
+  CAD_SHA: 'e8a2d1fdfd3e1f02072d5ed03882ab3adf5e71be0aa72376c01f3e62afe8e020'
+  UPDATER_SHA: 'd2d2999d16623983f1922b702160259127983e1cc63de94fc840e74e5e55b6b4'
+  CAD_TAG: cad-designer-2d-v1.3.28
+jobs:
+  verify:
+    if: github.repository == 'maikbrehmer89-droid/Maik-Software-Freigaben'
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test native Windows UI, checksum, update, startup, rollback and data retention
+        shell: powershell
+        run: |
+          $pkg=Join-Path $PWD "cad-release-1.3.28/$env:CAD_ZIP"
+          if((Get-FileHash $pkg).Hash -ne $env:CAD_SHA){throw 'Candidate hash mismatch'}
+          & ./cad-release-1.3.28/Test-CAD-Update.ps1 -Candidate $pkg -Digest $env:CAD_SHA -EmbeddedDigest $env:UPDATER_SHA
+  publish:
+    needs: verify
+    if: github.repository == 'maikbrehmer89-droid/Maik-Software-Freigaben'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate, publish, and activate tested package
+        shell: bash
+        run: |
+          set -euo pipefail
+          pkg="cad-release-1.3.28/$CAD_ZIP"
+          echo "$CAD_SHA  $pkg" | sha256sum --check
+          python3 - "$pkg" <<'PY'
+          import sys,struct,zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              assert z.testzip() is None and z.namelist()==['CADDesigner2D.exe']
+              b=z.read('CADDesigner2D.exe')
+          assert b[:2]==b'MZ'
+          assert b[struct.unpack_from('<I',b,60)[0]:][:6]==b'PE\x00\x00\x64\x86'
+          PY
+          gh api "repos/$GH_REPO/contents/cad-designer-2d.json?ref=main" > original-catalog.json
+          python3 - <<'PY'
+          import os,base64,json,pathlib
+          p=pathlib.Path('original-catalog.json')
+          record=json.loads(p.read_bytes())
+          catalog=json.loads(base64.b64decode(record['content']))
+          versions=[tuple(map(int,r['version'].split('.'))) for r in catalog['releases'] if r['app_id']=='cad-designer-2d']
+          assert catalog['schema']==1 and max(versions)==(1,3,27), 'Current version changed; no publication'
+          url=f"https://github.com/{os.environ['GH_REPO']}/releases/download/{os.environ['CAD_TAG']}/{os.environ['CAD_ZIP']}"
+          catalog['releases'].append({
+              'app_id':'cad-designer-2d','plattformen':['windows-x64'],'freigabe':'freigegeben','format':'zip',
+              'version':'1.3.28','sha256':os.environ['CAD_SHA'],'signatur_geprueft':False,'installation_getestet':True,
+              'freigabedatum':'2026-12-03','aenderungen':[
+                  'Vierfach höherer maximaler Detailzoom; Zoomen bleibt am Mauszeiger verankert.',
+                  'Ansicht beim Bearbeiten erhalten und mit WASD oder mittlerer Maustaste verschieben.'
+              ],'download_url':url
+          })
+          data=(json.dumps(catalog,ensure_ascii=False,indent=2)+'\n').encode()
+          pathlib.Path('catalog-request.json').write_text(json.dumps({
+              'message':'CAD Designer 2D 1.3.28 im Update-Katalog freigeben',
+              'content':base64.b64encode(data).decode(),'sha':record['sha'],'branch':'main'
+          }))
+          pathlib.Path('expected-catalog.json').write_bytes(data)
+          PY
+          if gh release view "$CAD_TAG" --json tagName >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite"; exit 1
+          fi
+          head=$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)
+          gh release create "$CAD_TAG" "$pkg" --target "$head" --draft --title 'CAD Designer 2D 1.3.28' \
+              --notes 'Mehr Detailzoom, stabile Ansicht beim Bearbeiten und WASD-Navigation. Im Programm über „Auf Updates prüfen“ installieren. Windows x64.'
+          mkdir download-check
+          gh release download "$CAD_TAG" --pattern "$CAD_ZIP" --dir download-check
+          cmp "$pkg" "download-check/$CAD_ZIP"
+          gh release edit "$CAD_TAG" --draft=false --latest=false
+          public="https://github.com/$GH_REPO/releases/download/$CAD_TAG/$CAD_ZIP"
+          curl -fLsS --retry 4 --retry-all-errors --retry-delay 2 "$public" -o public-check.zip
+          cmp "$pkg" public-check.zip
+          gh api --method PUT "repos/$GH_REPO/contents/cad-designer-2d.json" --input catalog-request.json >/dev/null
+          gh api "repos/$GH_REPO/contents/cad-designer-2d.json?ref=main" --jq .content | base64 --decode > actual-catalog.json
+          cmp expected-catalog.json actual-catalog.json
+          echo "Published verified Windows asset and activated the existing updater."

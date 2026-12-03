@@ -243,6 +243,24 @@
         "Winkel: Zwei Linien wählen, Innenwinkel im kleinen Feld einstellen und eine verbundene Nachbarseite in der Vorschau prüfen."
       ],
       "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cad-designer-2d-v1.3.26/CAD_Designer_2D_V1_3_26_Update.zip"
+    },
+    {
+      "app_id": "cad-designer-2d",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
+      "version": "1.3.27",
+      "sha256": "ff15cb98835dfb5cd7ab32ee91d0413b939dbc340f36e82804d3023824e34271",
+      "signatur_geprueft": false,
+      "installation_getestet": true,
+      "freigabedatum": "2026-12-03",
+      "aenderungen": [
+        "Linienendpunkt ziehen: Nur der gegriffene Punkt bewegt sich; das andere Ende bleibt fest.",
+        "Linienmitte zieht weiter die ganze Linie. Änderungen sind rückgängig zu machen."
+      ],
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cad-designer-2d-v1.3.27/CAD_Designer_2D_V1_3_27_Update.zip"
     }
   ]
 }

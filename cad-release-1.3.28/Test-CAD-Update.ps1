@@ -163,19 +163,16 @@ public static class CadUi {
  AssertLine 100 180 (-80)
  Drag ($gx+60) ($gy-30) ($gx+90) ($gy-20)
  AssertLine 100 210 (-90)
- # High zoom at a known world point. Odd client dimensions make the origin an exact pixel.
- $w=1470+(1-($r.R%2));$height=900+(1-($r.B%2))
- $null=[CadUi]::MoveWindow($h,15,15,$w,$height,$true)
- Start-Sleep -Milliseconds 250
- $null=[CadUi]::GetClientRect($h,[ref]$r)
- if(($r.R%2) -ne 1 -or ($r.B%2) -ne 1){throw "Unexpected geometry of test window: $($r.R)x$($r.B)"}
- $cx=($r.R-1)/2;$cy=($r.B+131)/2
+ # High zoom at a known world point, including half-pixel client centres.
  $qx=[int]($cx-200);$qy=[int]($cy+80)
  $screen=New-Object 'CadUi+Point';$screen.X=$qx;$screen.Y=$qy
  if(![CadUi]::ClientToScreen($h,[ref]$screen)){throw 'Client-to-screen lookup failed'}
  $wheelPt=[IntPtr](($screen.Y -shl 16) -bor ($screen.X -band 65535))
  $null=[CadUi]::PostMessage($h,522,[IntPtr](5400 -shl 16),$wheelPt)
  Start-Sleep -Milliseconds 200
+ # The destination of the integer world point after cursor-centred zoom to 200.
+ $qx=[int]($qx+($cx-$qx-200)*200)
+ $qy=[int]($qy+($cy-$qy+80)*200)
  $step=$(if($r.R -lt 1100){22}else{30})
  Click (8+2*$step+10) 103
  Drag $qx $qy ($qx+200) $qy

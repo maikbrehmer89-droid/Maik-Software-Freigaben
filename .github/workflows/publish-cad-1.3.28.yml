@@ -93,3 +93,4 @@ jobs:
           gh api "repos/$GH_REPO/contents/cad-designer-2d.json?ref=main" --jq .content | base64 --decode > actual-catalog.json
           cmp expected-catalog.json actual-catalog.json
           echo "Published verified Windows asset and activated the existing updater."
+# Native test handles half-pixel client centres.

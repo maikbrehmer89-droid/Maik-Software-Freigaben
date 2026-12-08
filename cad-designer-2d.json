@@ -348,6 +348,23 @@
         "Gespeicherte Ansichtsmaßstäbe erkennen. Nur die markierte Ansicht nach Zustimmung skalieren."
       ],
       "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cad-designer-2d-v1.3.32/CAD_Designer_2D_V1_3_32_Update.zip"
+    },
+    {
+      "app_id": "cad-designer-2d",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
+      "version": "1.3.33",
+      "sha256": "ca311c367a21f6dddc75169d38094da80f56e6141425c844aeacd8fb916d0321",
+      "signatur_geprueft": false,
+      "installation_getestet": true,
+      "freigabedatum": "2026-12-08",
+      "aenderungen": [
+        "Deutliches Warnfenster beim Import erkannter Ansichtsmaßstäbe. Es wird nicht automatisch skaliert."
+      ],
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cad-designer-2d-v1.3.33/CAD_Designer_2D_V1_3_33_Update.zip"
     }
   ]
 }

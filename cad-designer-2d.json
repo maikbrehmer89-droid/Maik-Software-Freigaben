@@ -331,6 +331,23 @@
         "Automatische Maßstabsprüfung beim Import, wenn zwei unabhängige Sollmaße vorhanden sind. Skalierung erst nach Bestätigung."
       ],
       "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cad-designer-2d-v1.3.31/CAD_Designer_2D_V1_3_31_Update.zip"
+    },
+    {
+      "app_id": "cad-designer-2d",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
+      "version": "1.3.32",
+      "sha256": "34accf85e4a417f6a589e3651d30618b7006058ce10dc7f391795b3a6721453f",
+      "signatur_geprueft": false,
+      "installation_getestet": true,
+      "freigabedatum": "2026-12-08",
+      "aenderungen": [
+        "Gespeicherte Ansichtsmaßstäbe erkennen. Nur die markierte Ansicht nach Zustimmung skalieren."
+      ],
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cad-designer-2d-v1.3.32/CAD_Designer_2D_V1_3_32_Update.zip"
     }
   ]
 }

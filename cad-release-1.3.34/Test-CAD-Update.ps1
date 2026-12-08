@@ -373,17 +373,23 @@ public static class CadUi {
   $cx=($r.R-1)/2;$cy=($r.B+141)/2
   Write-Host "Mixed fixture client: $($r.R) x $($r.B)"
   $z=[math]::Min(20,($r.R-195)/51)
-  function MarkerNear([int]$x,[int]$y) {
-   for($xx=$x-4;$xx -le $x+4;$xx++){for($yy=$y-38;$yy -le $y-15;$yy++){
-    if([CadUi]::Pixel($h,$xx,$yy) -eq [uint32]0x4BCBFF){return $true}
-   }}
-   return $false
+  function MarkerIn([int]$x,[int]$y,[int]$range) {
+   for($xx=[math]::Max(1,$x-$range);$xx -le [math]::Min($r.R-2,$x+$range);$xx++){
+    for($yy=$y-38;$yy -le $y-15;$yy++){
+     if([CadUi]::Pixel($h,$xx,$yy) -eq [uint32]0x4BCBFF){return $xx}
+    }
+   }
+   return -1
   }
-  $markX=[int]($cx-25*$z)
-  if(!(MarkerNear $markX $cy)){throw 'Yellow arrow missing at the affected dimension anchor'}
-  if(MarkerNear ([int]($cx+15*$z)) $cy){throw 'Arrow appeared at an unrelated drawing view'}
+  # Import fits in the initial maximized window; the test then restores it,
+  # so its fitted endpoint can differ slightly from the final-width estimate.
+  $estimate=[int]($cx-25*$z)
+  $markX=MarkerIn $estimate $cy 32
+  if($markX -lt 0){throw "Yellow arrow missing near affected dimension anchor ($estimate, $cy)"}
+  Write-Host "PASS: arrow at x=$markX near expected anchor x=$estimate."
+  if((MarkerIn ([int]($cx+15*$z)) $cy 32) -ge 0){throw 'Arrow appeared at an unrelated drawing view'}
   MainKey 65
-  if(!(MarkerNear ($markX+48) $cy)){throw 'Arrow did not follow drawing when panning'}
+  if((MarkerIn ($markX+48) $cy 5) -lt 0){throw 'Arrow did not follow drawing when panning'}
   MainKey 68
   Click ($cx-20*$z) $cy
   if([math]::Abs([double](ReadField 101)-10) -gt .011){throw 'Opening and dismissing the import warning must not scale the drawing'}
@@ -401,7 +407,7 @@ public static class CadUi {
    $null=[CadUi]::PostMessage($dialog,273,[IntPtr]$decision,[CadUi]::GetDlgItem($dialog,$decision))
    Start-Sleep -Milliseconds 250
   }
-  if(MarkerNear $markX $cy){throw 'Arrow still visible after correcting its view'}
+  if((MarkerIn $markX $cy 5) -ge 0){throw 'Arrow still visible after correcting its view'}
   $z=[math]::Min(20,($r.R-195)/51); $left=($cx-20*$z); $right=($cx+20*$z)
   Click $left $cy
   if([math]::Abs([double](ReadField 101)-20) -gt .011){throw 'Selected view did not scale to 20 mm'}

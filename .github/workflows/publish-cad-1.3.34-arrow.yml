@@ -93,3 +93,5 @@ jobs:
           cmp expected-catalog.json actual-catalog.json
           echo "Published verified Windows asset and activated the existing updater."
 # Native test handles half-pixel client centres.
+
+# Account for the resized test window when locating the marker.

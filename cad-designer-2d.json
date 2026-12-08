@@ -314,6 +314,23 @@
         "Messen auf gestrichelten Verlängerungen gerader Kanten oder auf deren Schnittpunkten, ohne die Zeichnung zu ändern."
       ],
       "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cad-designer-2d-v1.3.30/CAD_Designer_2D_V1_3_30_Update.zip"
+    },
+    {
+      "app_id": "cad-designer-2d",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
+      "version": "1.3.31",
+      "sha256": "ac83b73cff1df29f6c90782939c8d8fac49078f78414b94e36f5b6f9a944ab82",
+      "signatur_geprueft": false,
+      "installation_getestet": true,
+      "freigabedatum": "2026-12-08",
+      "aenderungen": [
+        "Automatische Maßstabsprüfung beim Import, wenn zwei unabhängige Sollmaße vorhanden sind. Skalierung erst nach Bestätigung."
+      ],
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cad-designer-2d-v1.3.31/CAD_Designer_2D_V1_3_31_Update.zip"
     }
   ]
 }

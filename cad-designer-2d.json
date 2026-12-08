@@ -297,6 +297,23 @@
         "Umschaltbare Ansicht; Zeichnungsmaße und DXF bleiben unverändert."
       ],
       "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cad-designer-2d-v1.3.29/CAD_Designer_2D_V1_3_29_Update.zip"
+    },
+    {
+      "app_id": "cad-designer-2d",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
+      "version": "1.3.30",
+      "sha256": "df912f0c9ac16140124eff93c90535f242ffa4e640698eff7fd48987170dd0b1",
+      "signatur_geprueft": false,
+      "installation_getestet": true,
+      "freigabedatum": "2026-12-08",
+      "aenderungen": [
+        "Messen auf gestrichelten Verlängerungen gerader Kanten oder auf deren Schnittpunkten, ohne die Zeichnung zu ändern."
+      ],
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cad-designer-2d-v1.3.30/CAD_Designer_2D_V1_3_30_Update.zip"
     }
   ]
 }

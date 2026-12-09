@@ -8,7 +8,7 @@ $staged=Join-Path $root 'CADDesigner2D.exe.new'
 $backup=Join-Path $root 'previous.exe'
 $catalogUrl='https://raw.githubusercontent.com/maikbrehmer89-droid/Maik-Software-Freigaben/main/cad-designer-2d.json'
 $releaseBase='https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download'
-$prev="$releaseBase/cad-designer-2d-v1.3.34/CAD_Designer_2D_V1_3_33_Update.zip"
+$prev="$releaseBase/cad-designer-2d-v1.3.34/CAD_Designer_2D_V1_3_34_Update.zip"
 Invoke-WebRequest -UseBasicParsing $prev -OutFile $oldZip
 if((Get-FileHash $oldZip).Hash -ne 'e636354e267ec6bc3083d56a3697098e4c096dbb16a42f01c78fff0a57f1fd9f'){throw 'Previous public ZIP mismatch'}
 Expand-Archive $oldZip $root

@@ -9,7 +9,7 @@ concurrency:
   group: cad-designer-2d-1-3-35
   cancel-in-progress: false
 env:
-  CAD_ZIP: CAD_Designer_2D_V1_3_34_Update.zip
+  CAD_ZIP: CAD_Designer_2D_V1_3_35_Update.zip
   CAD_SHA: '852a50b262430149beb7ad2157c0ef39af65d4b450cf6a4debaa1e5eb9de2076'
   UPDATER_SHA: '66330b182ceb798ed9899c8f823254371427957bba27390496bf959500d259dd'
   CAD_TAG: cad-designer-2d-v1.3.35

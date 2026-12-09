@@ -399,6 +399,23 @@
         "Ausgewählte runde Löcher auf importierten DXF-Ebenen lassen sich nach Bestätigung als Pulspunkt markieren."
       ],
       "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cad-designer-2d-v1.3.35/CAD_Designer_2D_V1_3_35_Update.zip"
+    },
+    {
+      "app_id": "cad-designer-2d",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
+      "version": "1.3.36",
+      "sha256": "3013499739674e304cf53cdaedc8f22cad78ab60d829529bcf34ef921202b6e2",
+      "signatur_geprueft": false,
+      "installation_getestet": true,
+      "freigabedatum": "2026-12-09",
+      "aenderungen": [
+        "Sportliches MB-Emblem und „Design von Maik Brehmer“ in der Kopfzeile. CAD-Funktionen bleiben unverändert."
+      ],
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cad-designer-2d-v1.3.36/CAD_Designer_2D_V1_3_36_Update.zip"
     }
   ]
 }

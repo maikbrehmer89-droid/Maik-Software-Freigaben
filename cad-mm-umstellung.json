@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "releases": [
+    {
+      "app_id": "cad-designer-2d-mm-migration",
+      "version": "1.3.39",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
+      "installation_getestet": true,
+      "signatur_geprueft": false,
+      "freigabedatum": "2026-12-10",
+      "migration": "cad-1.3.38-to-combined",
+      "sha256": "f20aed34d3ddb793482d49ba222e3825b8b20eaa34206b95263c4b43deb493c3",
+      "aenderungen": [
+        "CAD Designer 2D und M&M Nesting in einem Programm.",
+        "Neues M&M / CUT 2D-Desktop-Symbol; die bestehende Verknüpfung bleibt.",
+        "Start ohne M&M-Aktivierungsdialog."
+      ],
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cad-mm-v1.3.39/CAD_Designer_2D_MM_V1_3_39_Update.zip"
+    }
+  ]
+}

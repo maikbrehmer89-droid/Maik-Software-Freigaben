@@ -433,6 +433,24 @@
         "Schriftzug am MB-Emblem: „Software und Design von Maik Brehmer“. CAD-Funktionen bleiben unverändert."
       ],
       "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cad-designer-2d-v1.3.37/CAD_Designer_2D_V1_3_37_Update.zip"
+    },
+    {
+      "app_id": "cad-designer-2d",
+      "version": "1.3.38",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
+      "installation_getestet": true,
+      "signatur_geprueft": false,
+      "freigabedatum": "2026-12-10",
+      "sha256": "ebe7c2c489fd3193e418b87d78fd3eb0f4a198fdbe1845ccea50a9a14eba22a7",
+      "aenderungen": [
+        "Vorbereitung der Umstellung auf CAD Designer 2D mit M&M Nesting.",
+        "Danach das Update-Fenster schließen und erneut „Auf Updates prüfen“ wählen."
+      ],
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cad-designer-2d-v1.3.38/CAD_Designer_2D_V1_3_38_Update.zip"
     }
   ]
 }

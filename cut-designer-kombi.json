@@ -3,6 +3,23 @@
   "releases": [
     {
       "app_id": "cut-designer-kombi",
+      "version": "1.3.44",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
+      "installation_getestet": true,
+      "sha256": "d75cb4329d0ba35ec698ecd887e6c45df8ff87e2258325665042b8ea6fa5f1c9",
+      "exe_sha256": "bfa9a6b09af44773c84491f45190f90f0fe2571341a99b0f7e80b46fe3d03603",
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cut-designer-kombi-v1.3.44/Cut_Designer_Kombi_1.3.44.zip",
+      "aenderungen": [
+        "Gemischtes Nesting gruppiert gleiche Teile in kompakten Spalten oder Zeilen.",
+        "Power-Nachoptimierung bei vollständiger, geprüfter Platzierung begrenzt."
+      ]
+    },
+    {
+      "app_id": "cut-designer-kombi",
       "version": "1.3.43",
       "plattformen": [
         "windows-x64"

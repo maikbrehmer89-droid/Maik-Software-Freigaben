@@ -1,0 +1,15 @@
+{
+  "base_sha256": "7dd72dba67c01beb0013e9bd0559170d6fe05c46cf07ca548b0f228f8c665100",
+  "entries": {
+    "M_M_Automotive_DXF_LCC_v9_10_133": {
+      "file": "runtime43.zlib",
+      "sha256": "3127afa40b330ac01094b422dbef2bd5218fde4c97f549309baf278fabd3e24b"
+    },
+    "CADDesignerEmbedded.exe": {
+      "file": "native43.zlib",
+      "sha256": "a5290985f3f05e5bf690fda6fa8613d91239384d2df80fa785564d5db9f62584"
+    }
+  },
+  "exe_sha256": "726ef5c3f1b76fc6237948511cc5a6ad0bba94aed1f7bc98d540ca4da36d1d16",
+  "zip_sha256": "b9c5a610a13462f5bbfb8edc1ee5838898703f2541ba9bed2ef3371371b39d3a"
+}

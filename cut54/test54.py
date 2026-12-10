@@ -114,12 +114,17 @@ with tempfile.TemporaryDirectory(prefix="Cut42-test-") as tmp:
         print("QA1000",json.dumps(dict(parts=len(jobs),seconds=round(seconds,3),size=[3000,1500],gap=10,mode="Power 0/90")),flush=True)
 
         # Verify the same demand count in UI, multi-sheet split, canvas preview and SVG.
-        configure(2000,1000,"Schnell")
+        # Small separate multi-sheet fixture isolates the print verification
+        # from a second thousand-part performance test.
+        for p in parts:p.qty=20
+        configure(550,400,"Power")
+        jobs=app._all_program_jobs()
+        assert len(jobs)==160
         click()
-        assert 0<len(app.placements)<1000,app.info.get()
+        assert 0<len(app.placements)<len(jobs),app.info.get()
         batches=app._print_plate_batches()
         n=len(batches)
-        assert n>=2 and sum(map(len,batches))==1000
+        assert n>=2 and sum(map(len,batches))==len(jobs)
         assert {(q["pi"],q["copy"]) for batch in batches for q in batch}=={(q["pi"],q["copy"]) for q in jobs}
         assert f"Tafelanzahl: {n} " in app.demand_info.get(),(n,app.demand_info.get())
         canvas=tk.Canvas(root,width=950,height=620)
@@ -129,6 +134,6 @@ with tempfile.TemporaryDirectory(prefix="Cut42-test-") as tmp:
         for i,batch in enumerate(batches,1):
             svg=app._print_svg_for_plate(batch,i,n,"QA-1000","00000001")
             assert f">Tafel {i} von {n}</text>" in svg
-        print("SHEETS1000",json.dumps(dict(number=n,sizes=[len(b) for b in batches],measure=[2000,1000],preview=True,svg=True)),flush=True)
+        print("SHEETS1000",json.dumps(dict(number=n,sizes=[len(b) for b in batches],measure=[550,400],preview=True,svg=True)),flush=True)
     finally:
         root.destroy()

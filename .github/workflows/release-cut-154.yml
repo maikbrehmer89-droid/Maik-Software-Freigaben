@@ -39,8 +39,23 @@ jobs:
         run: |
           $d=(Get-Content "$env:RUNNER_TEMP/cut54-path.txt" -Raw).Trim()
           Write-Host "Starte 1.000 kleine Teile auf Großformat: 3.000 x 1.500 mm, Power, 0/90 Grad."
-          python -u ./cut54/test54.py "$d/CADDesigner2D-1.3.54.exe"
-          if($LASTEXITCODE){throw '1000-part or sheet-count print verification failed'}
+          $exe="$d/CADDesigner2D-1.3.54.exe"
+          $out="$d/qa.out"
+          $err="$d/qa.err"
+          $p=Start-Process python -ArgumentList @('-u','./cut54/test54.py',('"' + $exe + '"')) -RedirectStandardOutput $out -RedirectStandardError $err -PassThru
+          $read=0
+          for($i=0;$i -lt 100;$i++){
+            $lines=@(Get-Content $out -ErrorAction SilentlyContinue)
+            if($lines.Count -gt $read){
+              $lines | Select-Object -Skip $read | ForEach-Object {Write-Host $_}
+              $read=$lines.Count
+            }
+            if($p.WaitForExit(1000)){break}
+          }
+          if(!$p.HasExited){$p.Kill();Get-Content $err;throw 'Window test timed out'}
+          Get-Content $out | Select-Object -Skip $read
+          Get-Content $err
+          if($p.ExitCode -ne 0){throw '1000-part or sheet-count print verification failed'}
       - name: Install exact update, verify backup and publish
         shell: pwsh
         env:

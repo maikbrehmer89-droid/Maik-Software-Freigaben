@@ -111,7 +111,6 @@ with tempfile.TemporaryDirectory(prefix="Cut42-test-") as tmp:
     clearance=min(p.distance(q) for p,q in combinations(shapes,2))
     print("OFFLINE500",json.dumps(dict(sheet=[sx,sy],mode="free" if free else "fixed",parts=len(app.placements),
                     seconds=duration,min_gap=clearance,complete=complete)),flush=True)
-    if not complete:sys.exit(0)
     assert complete and len(app.placements)==1000
     assert clearance>=10-1e-7
     assert duration<6,duration

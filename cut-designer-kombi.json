@@ -3,6 +3,24 @@
   "releases": [
     {
       "app_id": "cut-designer-kombi",
+      "version": "1.3.43",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
+      "installation_getestet": true,
+      "sha256": "b9c5a610a13462f5bbfb8edc1ee5838898703f2541ba9bed2ef3371371b39d3a",
+      "exe_sha256": "726ef5c3f1b76fc6237948511cc5a6ad0bba94aed1f7bc98d540ca4da36d1d16",
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cut-designer-kombi-v1.3.43/Cut_Designer_Kombi_1.3.43.zip",
+      "aenderungen": [
+        "Konturgenaue Spaltenbelegung identischer Teile ohne Verringerung der Mindestabstände.",
+        "Langloch mit Bogenmittenabstand oder Gesamtlänge eingeben; Bezug für bestehende Langlöcher.",
+        "Hinweis auf den echten Nullpunkt, auch wenn er außerhalb des Bildausschnitts liegt."
+      ]
+    },
+    {
+      "app_id": "cut-designer-kombi",
       "version": "1.3.42",
       "plattformen": [
         "windows-x64"

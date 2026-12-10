@@ -8,6 +8,23 @@
       ],
       "freigabe": "freigegeben",
       "format": "zip",
+      "version": "1.3.56",
+      "sha256": "435f2ab26aae6ecb05774f3fda17f96b46418edfe36488f074ea984048041147",
+      "exe_sha256": "2697ea8fb1338c3e33d4e446e7f88237427c8c7c356606698bc850e2b3a865a5",
+      "installation_getestet": true,
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cut-designer-kombi-v1.3.56/Cut_Designer_Kombi_1.3.56.zip",
+      "aenderungen": [
+        "Schnellere Belegung bei großen Rand- und Teileabständen.",
+        "Abstände an oberen und rechten Startkanten korrigiert; Tafelzahl, Druck und LCC-Merkmale geprüft."
+      ]
+    },
+    {
+      "app_id": "cut-designer-kombi",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
       "version": "1.3.55",
       "sha256": "bcfd724e17d71f1119ca3b24a3eb392dd2b8f989121aa1b876f51cc4c4a44a67",
       "exe_sha256": "b40fb7a2f10faebc1fd434902954cc15382ac02c3136b980a5860f9d255f43e8",

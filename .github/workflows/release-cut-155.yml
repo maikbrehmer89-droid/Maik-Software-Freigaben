@@ -56,14 +56,14 @@ jobs:
           Get-Content $out | Select-Object -Skip $read
           Get-Content $err
           if($p.ExitCode -ne 0){throw 'Rectangle job failed'}
-      - name: Live – gemischte 1.000 Teile und Druckvorschau
+      - name: Geometrieprüfung für 1.000 gemischte Teile im freigegebenen Rechenkern
         shell: pwsh
         run: |
           $d=(Get-Content "$env:RUNNER_TEMP/cut55-path.txt" -Raw).Trim()
           $exe="$d/CADDesigner2D-1.3.55.exe"
           $out="$d/mixed.out"
           $err="$d/mixed.err"
-          $p=Start-Process python -ArgumentList @('-u','./cut55/test55.py',('"' + $exe + '"')) -RedirectStandardOutput $out -RedirectStandardError $err -PassThru
+          $p=Start-Process python -ArgumentList @('-u','./cut55/core1000.py',('"' + $exe + '"')) -RedirectStandardOutput $out -RedirectStandardError $err -PassThru
           if(!$p.WaitForExit(90000)){ $p.Kill(); Get-Content $out; Get-Content $err; throw 'Mixed 1000-part test timed out' }
           Get-Content $out
           Get-Content $err

@@ -1,0 +1,111 @@
+name: Cut Designer 1.3.53 Schnelleres Nesting
+on:
+  push:
+    branches: ['release/cut-designer-kombi-153']
+permissions:
+  contents: write
+concurrency:
+  group: cut-designer-kombi-release
+  cancel-in-progress: true
+jobs:
+  verify-and-release:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $d=Join-Path $env:RUNNER_TEMP 'Cut53'
+          New-Item $d -Type Directory | Out-Null
+          $asset='Cut_Designer_Kombi_1.3.53.zip'
+          $tag='cut-designer-kombi-v1.3.53'
+          $repo=$env:GITHUB_REPOSITORY
+          $base='cut-designer-kombi-v1.3.52'
+          curl.exe -fsSL --max-time 120 "https://github.com/$repo/releases/download/$base/Cut_Designer_Kombi_1.3.52.zip" -o "$d/old.zip"
+          if($LASTEXITCODE){throw 'Missing verified base'}
+          Expand-Archive "$d/old.zip" "$d/old"
+          python -m pip install --disable-pip-version-check ezdxf 'shapely>=2,<3'
+          if($LASTEXITCODE){throw 'Test dependencies unavailable'}
+          python ./cut53/build53.py "$d/old.zip" $d
+          if($LASTEXITCODE){throw 'Build failed'}
+          $d | Set-Content "$env:RUNNER_TEMP/cut53-path.txt"
+      - name: Windows repeat of 500-part click and LCC export
+        shell: pwsh
+        run: |
+          $d=(Get-Content "$env:RUNNER_TEMP/cut53-path.txt" -Raw).Trim()
+          $exe="$d/CADDesigner2D-1.3.53.exe"
+          $out="$d/measurements.json"
+          $log="$d/nesting.out"
+          $errors="$d/nesting.err"
+          $p=Start-Process python -ArgumentList @('-u','./cut53/test53.py',('"' + $exe + '"'),'3000','1500','fixed',('"' + $out + '"')) -RedirectStandardOutput $log -RedirectStandardError $errors -PassThru
+          if(!$p.WaitForExit(95000)){ $p.Kill(); Get-Content $log; Get-Content $errors; throw 'Windows click test timed out' }
+          Get-Content $log
+          Get-Content $errors
+          if($p.ExitCode -ne 0){throw 'Windows click test failed'}
+          $trials=@(Get-Content $out -Raw | ConvertFrom-Json)
+          if($trials.Count -ne 3){throw 'Missing repeats'}
+          foreach($trial in $trials){
+            if($trial.seconds -gt 2.2){throw 'No sufficient improvement over released 2.8–2.9-second baseline'}
+            if($trial.parts -ne 500 -or $trial.offcut -lt 815124.8){throw 'Placement result regressed'}
+          }
+          foreach($gap in @(3,10,20)){
+            python -u ./cut53/gaps30053.py $exe $gap
+            if($LASTEXITCODE){throw "Gap test failed: $gap mm"}
+          }
+      - name: Install exact update, verify backup and publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $d=(Get-Content "$env:RUNNER_TEMP/cut53-path.txt" -Raw).Trim()
+          $asset='Cut_Designer_Kombi_1.3.53.zip'
+          $tag='cut-designer-kombi-v1.3.53'
+          $repo=$env:GITHUB_REPOSITORY
+          $hash=(Get-FileHash "$d/$asset").Hash.ToLowerInvariant()
+          if($hash -ne (Get-Content "$d/candidate.json" -Raw | ConvertFrom-Json).zip_sha256){throw 'Not the tested ZIP'}
+          python ./cut53/extract_updater.py "$d/old/CADDesigner2D.exe" "$d/KombiUpdate.ps1"
+          if($LASTEXITCODE){throw 'Could not extract published updater'}
+          $m=Get-Content "$d/candidate.json" -Raw | ConvertFrom-Json
+          $env:LOCALAPPDATA=Join-Path $d 'Isolated LocalAppData'
+          New-Item $env:LOCALAPPDATA -Type Directory | Out-Null
+          Add-Type -AssemblyName System.Windows.Forms
+          . "$d/KombiUpdate.ps1" -FunctionsOnly
+          $entry=[pscustomobject]@{
+            app_id='cut-designer-kombi'; plattformen=@('windows-x64'); freigabe='freigegeben'; format='zip'
+            version='1.3.53'; sha256=$m.zip_sha256; exe_sha256=$m.exe_sha256; installation_getestet=$true
+            download_url="https://github.com/$repo/releases/download/$tag/$asset"
+            aenderungen=@('Schnellere Bewertung der Platzierung und Abstandskontrolle bei großen Aufträgen.','500 Teile mit unverändertem LCC-Export und geprüftem Abstand.')
+          }
+          if((Find-CutRelease ([pscustomobject]@{schema=1;releases=@($entry)}) '1.3.52').version -ne '1.3.53'){throw 'Existing updater does not recognize preview'}
+          $stage=Join-Path $d 'stage.exe'
+          Expand-VerifiedCut $entry "$d/$asset" $stage
+          $target=Join-Path $d 'CADDesigner2D.exe'
+          Copy-Item "$d/old/CADDesigner2D.exe" $target
+          $token=[guid]::NewGuid().ToString('N')
+          $ready=Join-Path ([IO.Path]::GetTempPath()) "CutUpdate-$token"
+          New-Item $ready -Type Directory | Out-Null
+          $backup=Join-Path $d 'CAD-before.exe'
+          $env:PYINSTALLER_RESET_ENVIRONMENT='1'
+          Install-CutRelease $stage $target $backup $token '1.3.53'
+          if((Get-FileHash $target).Hash -ne $m.exe_sha256 -or (Get-FileHash $backup).Hash -ne $m.base_sha256){throw 'Installed or backup file mismatch'}
+          Write-Host 'PASS: existing Windows updater and exact previous-version backup.'
+          gh release create $tag "$d/$asset" --draft --target "$env:GITHUB_SHA" --title 'Cut Designer Kombi 1.3.53 – Schnelleres Nesting' --notes 'Schnellere Belegung und Abstandsprüfung. Platzierung und LCC-Ausgabe mit 500 gemischten Teilen wurden unter Windows wiederholt geprüft. Die Abstandskontrolle bleibt vollständig. Beim Update wird die bisherige Version gesichert.'
+          if($LASTEXITCODE){throw 'Could not stage release'}
+          gh release download $tag --pattern $asset --dir "$d/recheck"
+          if($LASTEXITCODE -or (Get-FileHash "$d/recheck/$asset").Hash -ne $hash){throw 'Release asset verification failed'}
+          $current=(gh api "repos/$repo/contents/cut-designer-kombi.json?ref=main") | ConvertFrom-Json
+          if($LASTEXITCODE){throw 'Unable to read update catalog'}
+          $catalog=[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($current.content)) | ConvertFrom-Json
+          if($catalog.releases[0].version -ne '1.3.52'){throw 'Another catalog update is already live'}
+          gh release edit $tag --draft=false --latest=false
+          if($LASTEXITCODE){throw 'Unable to publish test asset'}
+          $catalog.releases=@($entry)+@($catalog.releases)
+          $body=$catalog | ConvertTo-Json -Depth 12
+          $encoded=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($body))
+          gh api --method PUT "repos/$repo/contents/cut-designer-kombi.json" -f 'message=Offer measured mixed nesting speed improvement 1.3.53 through normal updater' -f branch=main -f "sha=$($current.sha)" -f "content=$encoded" --jq .commit.sha
+          if($LASTEXITCODE){throw 'Unable to update catalog safely'}

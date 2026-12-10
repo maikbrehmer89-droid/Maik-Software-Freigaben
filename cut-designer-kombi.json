@@ -8,6 +8,23 @@
       ],
       "freigabe": "freigegeben",
       "format": "zip",
+      "version": "1.3.55",
+      "sha256": "bcfd724e17d71f1119ca3b24a3eb392dd2b8f989121aa1b876f51cc4c4a44a67",
+      "exe_sha256": "b40fb7a2f10faebc1fd434902954cc15382ac02c3136b980a5860f9d255f43e8",
+      "installation_getestet": true,
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cut-designer-kombi-v1.3.55/Cut_Designer_Kombi_1.3.55.zip",
+      "aenderungen": [
+        "Schnelleres Power-Nesting für 1.000 Teile im 0°/90°-Modus.",
+        "Tafelzahl und Mindestabstand geprüft. LCC-Export und Fahrwege unverändert."
+      ]
+    },
+    {
+      "app_id": "cut-designer-kombi",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
       "version": "1.3.54",
       "sha256": "c93f4571bacf8a522f5bc4f9105462242f8429bd2c7c29307ea87c4a068442a9",
       "exe_sha256": "1376f1fe8e17a9402d5aa7be7bcd1fcba458784defc5e20a0945fe8fe648537e",

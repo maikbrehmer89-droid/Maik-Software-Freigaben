@@ -117,6 +117,8 @@ with tempfile.TemporaryDirectory(prefix='offline-quality-') as name:
     expected=[app._lcc_g52_xy(app.parts[p["pi"]],p)[0] for p in app.placements]
     assert actual==[round(x,3) for x in expected], (actual,expected)
     good=result.read_bytes()
+    header=result.read_text().split("G28",1)[0]
+    assert not re.search(r"^N\d+G0",header,re.MULTILINE), header
     def reject(*a,**k):
         raise ValueError('QA: Strukturprüfung lehnt absichtlich ab')
     old.validate_lcc_lines=reject

@@ -3,6 +3,23 @@
   "releases": [
     {
       "app_id": "cut-designer-kombi",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
+      "version": "1.3.47",
+      "sha256": "d12b068f98563d6d52afa209b2cd0f570962eb0ea221212a33e48f76c772592f",
+      "exe_sha256": "0bb6e94de98e9a9c5c9118a1f315dfbf1575f5ff287ee905d31f6ed053d39887",
+      "installation_getestet": true,
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cut-designer-kombi-v1.3.47/Cut_Designer_Kombi_1.3.47.zip",
+      "aenderungen": [
+        "Automatische Anschnittwahl mit Bestätigung und manueller Auswahl im LCC-Export.",
+        "Gegen den Uhrzeigersinn bei eindeutig erkannten Konturen nach Bestätigung. Windows-geprüft; keine Maschinenprüfung."
+      ]
+    },
+    {
+      "app_id": "cut-designer-kombi",
       "version": "1.3.45",
       "plattformen": [
         "windows-x64"

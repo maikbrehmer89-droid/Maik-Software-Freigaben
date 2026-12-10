@@ -8,6 +8,23 @@
       ],
       "freigabe": "freigegeben",
       "format": "zip",
+      "version": "1.3.48",
+      "sha256": "13e16ce15a835d53dd2eb71617da86430b1148539f695c9d991f1329891fd078",
+      "exe_sha256": "67989b3db3114b0a5a82bf31aafc98ff5130aa1752f69e7ccea27fd708439625",
+      "installation_getestet": true,
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cut-designer-kombi-v1.3.48/Cut_Designer_Kombi_1.3.48.zip",
+      "aenderungen": [
+        "Nachträgliche Eilwegprüfung aus dem LCC-Export entfernt.",
+        "Datei- und Konturprüfungen bleiben erhalten. Softwaretest unter Windows, kein Test an der Maschine."
+      ]
+    },
+    {
+      "app_id": "cut-designer-kombi",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
       "version": "1.3.47",
       "sha256": "d12b068f98563d6d52afa209b2cd0f570962eb0ea221212a33e48f76c772592f",
       "exe_sha256": "0bb6e94de98e9a9c5c9118a1f315dfbf1575f5ff287ee905d31f6ed053d39887",

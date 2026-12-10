@@ -56,8 +56,18 @@ jobs:
           Get-Content $out | Select-Object -Skip $read
           Get-Content $err
           if($p.ExitCode -ne 0){throw 'Rectangle job failed'}
-          python -u ./cut55/test55.py $exe
-          if($LASTEXITCODE){throw 'Mixed 1000-part and print checks failed'}
+      - name: Live – gemischte 1.000 Teile und Druckvorschau
+        shell: pwsh
+        run: |
+          $d=(Get-Content "$env:RUNNER_TEMP/cut55-path.txt" -Raw).Trim()
+          $exe="$d/CADDesigner2D-1.3.55.exe"
+          $out="$d/mixed.out"
+          $err="$d/mixed.err"
+          $p=Start-Process python -ArgumentList @('-u','./cut55/test55.py',('"' + $exe + '"')) -RedirectStandardOutput $out -RedirectStandardError $err -PassThru
+          if(!$p.WaitForExit(90000)){ $p.Kill(); Get-Content $out; Get-Content $err; throw 'Mixed 1000-part test timed out' }
+          Get-Content $out
+          Get-Content $err
+          if($p.ExitCode -ne 0){throw 'Mixed 1000-part and print checks failed'}
       - name: Install exact update, verify backup and publish
         shell: pwsh
         env:

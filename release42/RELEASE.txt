@@ -1,0 +1,1 @@
+Cut Designer Kombi 1.3.42: Windows regression and upgrade tests passed.

@@ -35,12 +35,14 @@ runtime=before[boot]
 assert runtime.count(b'1.3.56')==2
 root=marshal.loads(runtime.replace(b'1.3.56',b'1.3.57'))
 import types
-name='_combined_mixed_search'
+names=('_combined_mixed_search','_combined_wrap_contour_packing')
 fixed=compile(Path(__file__).with_name('mixed57.py').read_text(encoding='utf-8'),root.co_filename,'exec')
-patch=next(c for c in fixed.co_consts if isinstance(c,types.CodeType) and c.co_name==name)
-old=next(c for c in root.co_consts if isinstance(c,types.CodeType) and c.co_name==name)
-assert old.co_varnames[:old.co_argcount]==patch.co_varnames[:patch.co_argcount]
-new=root.replace(co_consts=tuple(patch if c is old else c for c in root.co_consts))
+patch={c.co_name:c for c in fixed.co_consts if isinstance(c,types.CodeType) and c.co_name in names}
+old={c.co_name:c for c in root.co_consts if isinstance(c,types.CodeType) and c.co_name in names}
+assert set(patch)==set(old)==set(names)
+for name in names:
+    assert old[name].co_varnames[:old[name].co_argcount]==patch[name].co_varnames[:patch[name].co_argcount]
+new=root.replace(co_consts=tuple(patch.get(c.co_name,c) if isinstance(c,types.CodeType) else c for c in root.co_consts))
 key_bin=b'mm_original_main.bin'
 inner=marshal.loads(before[key_bin])
 cls=next(c for c in inner.co_consts if isinstance(c,types.CodeType) and c.co_name=='App')

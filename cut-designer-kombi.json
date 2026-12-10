@@ -8,6 +8,23 @@
       ],
       "freigabe": "freigegeben",
       "format": "zip",
+      "version": "1.3.57",
+      "sha256": "7d1aa15db2d949303c33bac0ec51085a35adda5ed841da528415772d9b7ae25f",
+      "exe_sha256": "12831e3055efa0e8a9b17de3f1c3dd7edc7bfb56635de938abda02aa955dead6",
+      "installation_getestet": true,
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cut-designer-kombi-v1.3.57/Cut_Designer_Kombi_1.3.57.zip",
+      "aenderungen": [
+        "Schnellere Berechnung bei freier Drehung im 1°-Raster.",
+        "Erlaubte Winkel bleiben unverändert. Geprüfte gemischte Aufträge mit bis zu 1.000 Teilen werden schneller berechnet."
+      ]
+    },
+    {
+      "app_id": "cut-designer-kombi",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
       "version": "1.3.56",
       "sha256": "435f2ab26aae6ecb05774f3fda17f96b46418edfe36488f074ea984048041147",
       "exe_sha256": "2697ea8fb1338c3e33d4e446e7f88237427c8c7c356606698bc850e2b3a865a5",

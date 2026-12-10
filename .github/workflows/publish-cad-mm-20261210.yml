@@ -1,0 +1,48 @@
+name: Publish tested CAD and M&M binary assets
+on:
+  push:
+    branches: ['release/cad-mm-20261210']
+    paths:
+      - '.github/workflows/publish-cad-mm-20261210.yml'
+permissions:
+  contents: write
+jobs:
+  publish-assets:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Reassemble and verify the tested binaries
+        shell: pwsh
+        run: |
+          python -m pip install --disable-pip-version-check zstandard==0.25.0
+          python ./release-staging/cad-mm-20261210/reconstruct.py "$env:RUNNER_TEMP/cad-full"
+          if ($LASTEXITCODE -ne 0) { throw 'Reconstruction failed' }
+      - name: Publish only byte-verified release assets
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference='Stop'
+          $root=Join-Path $env:RUNNER_TEMP 'cad-full'
+          $files=@(
+              @{tag='cad-designer-2d-v1.3.38'; input='bridge.zip'; name='CAD_Designer_2D_V1_3_38_Update.zip'; title='CAD Designer 2D 1.3.38'; sha='ebe7c2c489fd3193e418b87d78fd3eb0f4a198fdbe1845ccea50a9a14eba22a7'},
+              @{tag='cad-mm-v1.3.39'; input='combo.zip'; name='CAD_Designer_2D_MM_V1_3_39_Update.zip'; title='CAD Designer 2D und M&M 1.3.39'; sha='f20aed34d3ddb793482d49ba222e3825b8b20eaa34206b95263c4b43deb493c3'}
+          )
+          foreach ($item in $files) {
+              $path=Join-Path $root $item.name
+              Move-Item -LiteralPath (Join-Path $root $item.input) -Destination $path
+              if ((Get-FileHash $path -Algorithm SHA256).Hash -ne $item.sha) { throw 'ZIP differs from Windows-tested update' }
+          }
+          foreach ($item in $files) {
+              gh release create $item.tag (Join-Path $root $item.name) --draft --target '4356ffa6c4b73032aba70e62af97c8acfd828acc' --title $item.title --notes 'Windows-Aktualisierung für CAD Designer 2D.'
+              if ($LASTEXITCODE -ne 0) { throw 'Draft release upload failed' }
+              $check=Join-Path $root ('check-'+$item.tag)
+              gh release download $item.tag --pattern $item.name --dir $check
+              if ($LASTEXITCODE -ne 0) { throw 'Draft asset could not be re-downloaded' }
+              if ((Get-FileHash (Join-Path $check $item.name) -Algorithm SHA256).Hash -ne $item.sha) { throw 'GitHub archive verification failed' }
+          }
+          foreach ($item in @($files[1],$files[0])) {
+              gh release edit $item.tag --draft=false --latest=false
+              if ($LASTEXITCODE -ne 0) { throw 'Draft promotion failed; catalog unchanged' }
+          }

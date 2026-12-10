@@ -3,6 +3,23 @@
   "releases": [
     {
       "app_id": "cut-designer-kombi",
+      "version": "1.3.45",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
+      "installation_getestet": true,
+      "sha256": "bc428dee5e99d45764314992a34ad725f3d35648b002e0cf602c8eba64e01005",
+      "exe_sha256": "3fdd0b0f005b02d7e1e4378a7f7623a72e35077860fb597778cd52af529f6c29",
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cut-designer-kombi-v1.3.45/Cut_Designer_Kombi_1.3.45.zip",
+      "aenderungen": [
+        "Automatische Belegungsrichtung prüft gruppierte Spalten und Zeilen auch für gemischte Teileaufträge.",
+        "Bevorzugt eine zusammenhängende Restfläche; Rand- und Teileabstandsprüfung bleiben erhalten."
+      ]
+    },
+    {
+      "app_id": "cut-designer-kombi",
       "version": "1.3.44",
       "plattformen": [
         "windows-x64"

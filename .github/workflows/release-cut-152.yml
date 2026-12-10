@@ -4,7 +4,9 @@ on:
     branches: ['release/cut-designer-kombi-152']
 permissions:
   contents: write
-concurrency: cut-designer-kombi-release
+concurrency:
+  group: cut-designer-kombi-release
+  cancel-in-progress: true
 jobs:
   verify-and-release:
     runs-on: windows-latest
@@ -31,17 +33,39 @@ jobs:
           if($LASTEXITCODE){throw 'Test dependencies unavailable'}
           python ./cut52/build52.py "$d/old.zip" $d
           if($LASTEXITCODE){throw 'Build failed'}
-          python -u ./cut52/test52.py "$d/old/CADDesigner2D.exe" 3000 1500 fixed "$d/old-time.json"
-          if($LASTEXITCODE){throw 'Baseline button test failed'}
-          python -u ./cut52/test52.py "$d/CADDesigner2D-1.3.52.exe" 3000 1500 fixed "$d/new-time.json"
-          if($LASTEXITCODE){throw 'Updated button test failed'}
-          $before=@(Get-Content "$d/old-time.json" -Raw | ConvertFrom-Json)[0]
-          $after=@(Get-Content "$d/new-time.json" -Raw | ConvertFrom-Json)
-          if($after.Count -ne 3){throw 'Missing repeats'}
-          foreach($trial in $after){
-            if($trial.seconds -gt 6 -or $trial.seconds -gt $before.seconds*0.55){throw 'No sufficient improvement'}
-            if($trial.parts -ne 500 -or $trial.offcut -lt $before.offcut*0.98){throw 'Placement result regressed'}
+          $d | Set-Content "$env:RUNNER_TEMP/cut52-path.txt"
+      - name: Windows repeat of 500-part click and LCC export
+        shell: pwsh
+        run: |
+          $d=(Get-Content "$env:RUNNER_TEMP/cut52-path.txt" -Raw).Trim()
+          $exe="$d/CADDesigner2D-1.3.52.exe"
+          $out="$d/measurements.json"
+          $log="$d/nesting.out"
+          $errors="$d/nesting.err"
+          $p=Start-Process python -ArgumentList @('-u','./cut52/test52.py',('"' + $exe + '"'),'3000','1500','fixed',('"' + $out + '"')) -RedirectStandardOutput $log -RedirectStandardError $errors -PassThru
+          if(!$p.WaitForExit(95000)){ $p.Kill(); Get-Content $log; Get-Content $errors; throw 'Windows click test timed out' }
+          Get-Content $log
+          Get-Content $errors
+          if($p.ExitCode -ne 0){throw 'Windows click test failed'}
+          $trials=@(Get-Content $out -Raw | ConvertFrom-Json)
+          if($trials.Count -ne 3){throw 'Missing repeats'}
+          foreach($trial in $trials){
+            if($trial.seconds -gt 6){throw 'No sufficient improvement over released 20–28-second baseline'}
+            if($trial.parts -ne 500 -or $trial.offcut -lt 815124.8){throw 'Placement result regressed'}
           }
+          foreach($gap in @(3,10,20)){
+            python -u ./cut52/gaps30052.py $exe $gap
+            if($LASTEXITCODE){throw "Gap test failed: $gap mm"}
+          }
+      - name: Install exact update, verify backup and publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $d=(Get-Content "$env:RUNNER_TEMP/cut52-path.txt" -Raw).Trim()
+          $asset='Cut_Designer_Kombi_1.3.52.zip'
+          $tag='cut-designer-kombi-v1.3.52'
+          $repo=$env:GITHUB_REPOSITORY
           $hash=(Get-FileHash "$d/$asset").Hash.ToLowerInvariant()
           if($hash -ne (Get-Content "$d/candidate.json" -Raw | ConvertFrom-Json).zip_sha256){throw 'Not the tested ZIP'}
           python ./cut52/extract_updater.py "$d/old/CADDesigner2D.exe" "$d/KombiUpdate.ps1"

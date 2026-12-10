@@ -1,4 +1,21 @@
 {
   "schema": 1,
-  "releases": []
+  "releases": [
+    {
+      "app_id": "cut-designer-kombi",
+      "version": "1.3.42",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
+      "installation_getestet": true,
+      "sha256": "fc5845e2c335add62d9a9fed594445565dc2276348df7d3961e57e7c3b137e6e",
+      "exe_sha256": "334956503be0af1837a0922546d6cc21621e2c40f9e8890ce49b2169c00b4004",
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cut-designer-kombi-v1.3.42/Cut_Designer_Kombi_1.3.42.zip",
+      "aenderungen": [
+        "Bearbeitetes LCC-Einzelteil in den bestehenden Nesting-Auftrag übernehmen."
+      ]
+    }
+  ]
 }

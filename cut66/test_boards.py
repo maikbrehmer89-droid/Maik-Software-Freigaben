@@ -96,6 +96,7 @@ with tempfile.TemporaryDirectory(prefix="Cut42-test-") as tmp:
             app.nesting_fill_direction.set("Automatisch")
             app.plate_mode.set("Manuelle Größe");app.rest_mode.set("Neue Vollplatte")
             app.parts=[p];app.plate_engrave_enabled.set(False);app.thickness.set("2")
+            app.laser_start_x.set("0");app.laser_start_y.set("0")
         finally:app._changing_plate=False
         app.placements=[];app.refresh_tree();root.update()
         for w in widgets(root):
@@ -147,7 +148,14 @@ with tempfile.TemporaryDirectory(prefix="Cut42-test-") as tmp:
         info=[w.cget("text") for w in widgets(win) if isinstance(w,ttk.Label)]
         print("BEFORE_EXPORT",btn.state(),info, type(app).export.__code__.co_name, app.sequence.get(),flush=True)
         assert "disabled" not in btn.state(),info
-        btn.invoke()
+        assert app.get_laser_start()==(0.,0.)
+        def trace(frame,event,arg):
+            if frame.f_code.co_name in {"export_page","export","_combined_numbered_export","asksaveasfilename","save_dialog","get_laser_start"} and event in ("call","return","exception"):
+                print("TRACE",frame.f_code.co_name,event,frame.f_lineno,str(arg)[:100],flush=True)
+            return trace
+        sys.settrace(trace)
+        try:btn.invoke()
+        finally:sys.settrace(None)
         assert saved.exists(),(exported,[w.cget("text") for w in widgets(win) if isinstance(w,ttk.Label)])
         code=saved.read_text(encoding="ascii")
         g52=re.findall(r"^N\d+G52X(-?\d+(?:\.\d+)?)Y(-?\d+(?:\.\d+)?)L\d+",code,re.M)

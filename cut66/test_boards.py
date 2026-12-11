@@ -97,7 +97,7 @@ with tempfile.TemporaryDirectory(prefix="Cut42-test-") as tmp:
         for w in widgets(root):
             try:label=str(w.cget("text"))
             except tk.TclError:continue
-            if label=="Neu verteilen" and hasattr(w,"invoke"):
+            if "Neu verteilen" in label and hasattr(w,"invoke"):
                 w.invoke();break
         else:raise AssertionError("Nesting button missing")
         root.update()

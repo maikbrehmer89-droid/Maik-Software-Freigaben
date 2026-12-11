@@ -8,6 +8,23 @@
       ],
       "freigabe": "freigegeben",
       "format": "zip",
+      "version": "1.3.58",
+      "sha256": "c71ff56bace24c6b0c2deee5e85359f0b73f92f44e00f306bf8024dcbd116ebf",
+      "exe_sha256": "f036f2623795a9017a9dd604324b6969c50d127f4b67248bf517eaea660d5db6",
+      "installation_getestet": true,
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cut-designer-kombi-v1.3.58/Cut_Designer_Kombi_1.3.58.zip",
+      "aenderungen": [
+        "Neue automatische Programmnummern beginnen bei 700001 ohne führende Nullen.",
+        "Programmnummer in der Hauptansicht und Druckvorschau manuell änderbar. Vorhandene Dateien bleiben unverändert."
+      ]
+    },
+    {
+      "app_id": "cut-designer-kombi",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
       "version": "1.3.57",
       "sha256": "7d1aa15db2d949303c33bac0ec51085a35adda5ed841da528415772d9b7ae25f",
       "exe_sha256": "12831e3055efa0e8a9b17de3f1c3dd7edc7bfb56635de938abda02aa955dead6",

@@ -8,6 +8,23 @@
       ],
       "freigabe": "freigegeben",
       "format": "zip",
+      "version": "1.3.65",
+      "sha256": "5003d64cdccd82694a4617b5738b836a0dad977fd2e9ff4a7c820c303335519b",
+      "exe_sha256": "73644d8cfe42cf5068d06c5a2654ab52198ec99ed9fe9f98d205280abc1b33f8",
+      "installation_getestet": true,
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cut-designer-kombi-v1.3.65/Cut_Designer_Kombi_1.3.65.zip",
+      "aenderungen": [
+        "M&M-Firmenlogo im Programmkopf und Nesting ohne weißen Hintergrund.",
+        "DXF-Druck und LCC-Export unverändert."
+      ]
+    },
+    {
+      "app_id": "cut-designer-kombi",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
       "version": "1.3.64",
       "sha256": "8faa34a53c6348cfc38f9576ca0ad0c17417515abbe3468d85c6dac807617ed8",
       "exe_sha256": "dbee0ad501b3a092fb92256e90ed555dbcf9202907c0cf1a852cfaa4b21ca305",

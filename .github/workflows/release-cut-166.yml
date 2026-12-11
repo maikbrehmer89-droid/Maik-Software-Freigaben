@@ -35,7 +35,7 @@ jobs:
           python ./cut66/build66.py "$d/old.zip" $d
           if($LASTEXITCODE){throw 'Build failed'}
           $hash=(Get-FileHash "$d/$asset").Hash.ToLowerInvariant()
-          if($hash -ne '66eb1d5f299129f53b22d3803f189b631321d8c1e2d9e73fd5ee3f381339bf18'){throw 'Not the exact Windows-tested ZIP'}
+          if($hash -ne '5593e594ceadaff275ea426edf6e034afa554a3a86370841034499f432e9c999'){throw 'Not the exact Windows-tested ZIP'}
           if($hash -ne (Get-Content "$d/candidate.json" -Raw | ConvertFrom-Json).zip_sha256){throw 'Not the tested ZIP'}
           python ./cut66/extract_updater.py "$d/old/CADDesigner2D.exe" "$d/KombiUpdate.ps1"
           if($LASTEXITCODE){throw 'Could not extract published updater'}

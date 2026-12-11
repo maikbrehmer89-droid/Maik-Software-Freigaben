@@ -79,6 +79,7 @@ def _v66_install(shell):
                 return
             try:
                 nr=number(index)
+                save.configure(state="normal")
                 label=f"{len(pages[index])} Teile · Programm {nr}"
                 info.set(label)
                 app._preview_page_on_canvas(canvas,[dict(x) for x in pages[index]],index+1,len(pages),
@@ -96,11 +97,11 @@ def _v66_install(shell):
             before={k:getattr(app,k) for k in ("placements","active_rest_id","pending_plate_id",
                 "pending_plate_meta","current_plate_id","manual_ids","force_plate_engrave_once")}
             exported=False
-            def archived(path,n):
+            def archived(path):
                 nonlocal exported
                 exported=True
                 state["meta"][index]=(app.pending_plate_id,app.pending_plate_meta)
-                shell._archived_export(path,n)
+                return shell._archived_export(path,number(index))
             class NewFileOnly:
                 def __init__(self, base):self.base=base
                 def __getattr__(self,key):return getattr(self.base,key)

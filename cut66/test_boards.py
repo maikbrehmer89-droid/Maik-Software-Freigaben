@@ -70,6 +70,10 @@ with tempfile.TemporaryDirectory(prefix="Cut42-test-") as tmp:
         yield w
         for child in w.winfo_children():yield from widgets(child)
     root=tk.Tk()
+    def fail_callback(ex, value, trace):
+        import traceback; traceback.print_exception(ex,value,trace)
+        raise SystemExit(4)
+    root.report_callback_exception=fail_callback
     try:
         appmod._combined_start_view=lambda args:(False,None)
         root.geometry("1150x750+15+15")
@@ -91,7 +95,7 @@ with tempfile.TemporaryDirectory(prefix="Cut42-test-") as tmp:
             app.start_corner.set("unten links");app.nesting_fill_corner.set("unten links")
             app.nesting_fill_direction.set("Automatisch")
             app.plate_mode.set("Manuelle Größe");app.rest_mode.set("Neue Vollplatte")
-            app.parts=[p];app.plate_engrave_enabled.set(False)
+            app.parts=[p];app.plate_engrave_enabled.set(False);app.thickness.set("2")
         finally:app._changing_plate=False
         app.placements=[];app.refresh_tree();root.update()
         for w in widgets(root):
@@ -140,8 +144,11 @@ with tempfile.TemporaryDirectory(prefix="Cut42-test-") as tmp:
         btn=next(w for w in widgets(win) if isinstance(w,ttk.Button) and w.cget("text")=="Diese Tafel als LCC exportieren")
         cn=next(w for w in widgets(win) if isinstance(w,tk.Canvas))
         assert any(cn.type(z)=="text" and cn.itemcget(z,"text")==f"Tafel 2 von {len(printed)}" for z in cn.find_all())
+        info=[w.cget("text") for w in widgets(win) if isinstance(w,ttk.Label)]
+        print("BEFORE_EXPORT",btn.state(),info, type(app).export.__code__.co_name, app.sequence.get(),flush=True)
+        assert "disabled" not in btn.state(),info
         btn.invoke()
-        assert saved.exists(),exported
+        assert saved.exists(),(exported,[w.cget("text") for w in widgets(win) if isinstance(w,ttk.Label)])
         code=saved.read_text(encoding="ascii")
         g52=re.findall(r"^N\d+G52X(-?\d+(?:\.\d+)?)Y(-?\d+(?:\.\d+)?)L\d+",code,re.M)
         assert len(g52)==len(printed[1]),(g52,printed[1])

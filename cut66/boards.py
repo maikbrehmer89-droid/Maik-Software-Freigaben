@@ -94,7 +94,8 @@ def _v66_install(shell):
             if index==0:
                 app.export()
                 return
-            before={k:getattr(app,k) for k in ("placements","active_rest_id","pending_plate_id",
+            absent=object()
+            before={k:getattr(app,k,absent) for k in ("placements","active_rest_id","pending_plate_id",
                 "pending_plate_meta","current_plate_id","manual_ids","force_plate_engrave_once")}
             exported=False
             def archived(path):
@@ -133,7 +134,9 @@ def _v66_install(shell):
             except (ValueError,OSError,RuntimeError) as exc:
                 shell.messagebox.showerror("LCC-Export",str(exc),parent=win)
             finally:
-                for k,v in before.items():setattr(app,k,v)
+                for k,v in before.items():
+                    if v is not absent:setattr(app,k,v)
+                    elif hasattr(app,k):delattr(app,k)
             if exported:
                 info.set(f"{len(pages[index])} Teile · Programm {number(index)} gespeichert")
         save=ttk.Button(bar,text="Diese Tafel als LCC exportieren",command=export_page)

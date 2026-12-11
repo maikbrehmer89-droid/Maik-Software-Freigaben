@@ -8,6 +8,23 @@
       ],
       "freigabe": "freigegeben",
       "format": "zip",
+      "version": "1.3.62",
+      "sha256": "9aa8868dbd6bae011ed2fb3961391cff96ce584890d55528e21adb8e0b42b49f",
+      "exe_sha256": "02cc060b82a20f02a6398cacbcf9050764b898adf0fc2700028477331671ffcd",
+      "installation_getestet": true,
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cut-designer-kombi-v1.3.62/Cut_Designer_Kombi_1.3.62.zip",
+      "aenderungen": [
+        "CAD Designer: eigene Bezeichnung im DXF-Zeichnungskopf, M&M-Automotive-Logo rechts.",
+        "Maßzahlen anklicken, um einzelne Maße nur im Ausdruck auszublenden. Gleiche Blechstärken im Winkelprofil nur einmal."
+      ]
+    },
+    {
+      "app_id": "cut-designer-kombi",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
       "version": "1.3.61",
       "sha256": "9d62527b74a06453bf4e88920e7d7bbca2f130607822c4b896e39c7a6993bb9f",
       "exe_sha256": "68e86800ee6049a85c64361d95ec6656a056822390f98e6f52e4d3c9dcab006a",

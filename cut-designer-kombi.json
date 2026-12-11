@@ -8,6 +8,23 @@
       ],
       "freigabe": "freigegeben",
       "format": "zip",
+      "version": "1.3.61",
+      "sha256": "9d62527b74a06453bf4e88920e7d7bbca2f130607822c4b896e39c7a6993bb9f",
+      "exe_sha256": "68e86800ee6049a85c64361d95ec6656a056822390f98e6f52e4d3c9dcab006a",
+      "installation_getestet": true,
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cut-designer-kombi-v1.3.61/Cut_Designer_Kombi_1.3.61.zip",
+      "aenderungen": [
+        "Räumlich getrennte DXF-Ansichten werden einzeln bemaßt; kein Gesamtmaß über den Zwischenraum.",
+        "Erkennbare Winkelprofile zeigen Schenkel und Blechstärke, eindeutige rechte Winkel werden markiert. Gepaarte Bohrungen erhalten Lochabstände und Durchmesser."
+      ]
+    },
+    {
+      "app_id": "cut-designer-kombi",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
       "version": "1.3.60",
       "sha256": "51f6e60ddb1d93ac6d222b81aa7394fe01f556348898a24c5964bd5d634b8ed1",
       "exe_sha256": "87d56d5c4b183fbc491ae0638c3a1d713c62fbf114d7e7075375e2cf71a4e483",

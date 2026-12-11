@@ -95,8 +95,26 @@ def find_win(proc,pred):
     return next((h for h in enum() if u.IsWindowVisible(h) and pid(h)==proc.pid and pred(h)),None)
 def choose_save(window,path):
     edit=wait(lambda:find_output_edit(window))
-    set_text(edit,str(path));post(window,0x111,1)
-    wait(lambda:path.exists() and path.stat().st_size>100 and not u.IsWindow(window),25)
+    def send(h,msg,w=0,l=0):
+        result=c_size_t()
+        assert u.SendMessageTimeoutW(h,msg,w,l,2,2500,byref(result)),(h,msg)
+        return result.value
+    set_text(edit,"")
+    for ch in str(path):send(edit,0x102,ord(ch))
+    b=create_unicode_buffer(600)
+    send(edit,0xD,600,addressof(b))
+    print("Dialog filename control",title(window),cls(edit),u.GetDlgCtrlID(edit),repr(b.value),flush=True)
+    assert b.value==str(path),(b.value,path)
+    ok=u.GetDlgItem(window,1)
+    assert ok
+    post(ok,0xF5)
+    try:wait(lambda:path.exists() and path.stat().st_size>100 and not u.IsWindow(window),20)
+    except AssertionError:
+        print("Output directory:",[str(x) for x in path.parent.glob('*')],flush=True)
+        for folder in (Path.home(),Path.home()/"Documents",Path.cwd()):
+            print(folder,[str(x) for x in folder.glob("DXF-Zeichnung*")],flush=True)
+        raise
+
 
 fixture=testdir/"Input dimensions.dxf"
 d=ezdxf.new("R2010");d.units=4;s=d.modelspace()

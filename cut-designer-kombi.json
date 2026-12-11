@@ -8,6 +8,23 @@
       ],
       "freigabe": "freigegeben",
       "format": "zip",
+      "version": "1.3.64",
+      "sha256": "8faa34a53c6348cfc38f9576ca0ad0c17417515abbe3468d85c6dac807617ed8",
+      "exe_sha256": "dbee0ad501b3a092fb92256e90ed555dbcf9202907c0cf1a852cfaa4b21ca305",
+      "installation_getestet": true,
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cut-designer-kombi-v1.3.64/Cut_Designer_Kombi_1.3.64.zip",
+      "aenderungen": [
+        "Originales M&M-Firmenlogo aus der Kalender-Vorlage im Programmkopf, im Nesting und im DXF-Zeichnungskopf.",
+        "Keine Änderung am LCC-Export oder an Maschinenparametern."
+      ]
+    },
+    {
+      "app_id": "cut-designer-kombi",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
       "version": "1.3.63",
       "sha256": "3fccea54b3eaa05b5c0e3094e275c2bf78b8b5948d02b0a895ab55b1f71cb1f8",
       "exe_sha256": "0baec378c8ef226f1d39900b03e7f8b2859ad9b24097bfee55475438733120de",

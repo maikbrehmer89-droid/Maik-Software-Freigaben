@@ -121,7 +121,7 @@ def _v66_install(shell):
                     return
                 app.placements=[dict(x) for x in pages[index]]
                 app.active_rest_id=None
-                app.current_plate_id=None
+                app.current_plate_id=tk.StringVar(master=win,value="")
                 app.pending_plate_id,app.pending_plate_meta=state["meta"].get(index,(None,None))
                 app.manual_ids=[]
                 app.force_plate_engrave_once=False
@@ -131,7 +131,7 @@ def _v66_install(shell):
                                      native_export.__defaults__,native_export.__closure__)
                 guarded.__kwdefaults__=native_export.__kwdefaults__
                 _combined_numbered_export(guarded,app,number(index),shell.program_numbers,on_saved=archived)
-            except (ValueError,OSError,RuntimeError) as exc:
+            except (ValueError,OSError,RuntimeError,AttributeError) as exc:
                 shell.messagebox.showerror("LCC-Export",str(exc),parent=win)
             finally:
                 for k,v in before.items():

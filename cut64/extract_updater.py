@@ -2,7 +2,7 @@ import sys, marshal, gzip, re, base64, types, hashlib
 from pathlib import Path
 from scan import read
 b=Path(sys.argv[1])
-assert hashlib.sha256(b.read_bytes()).hexdigest()=='02cc060b82a20f02a6398cacbcf9050764b898adf0fc2700028477331671ffcd'
+assert hashlib.sha256(b.read_bytes()).hexdigest()=='0baec378c8ef226f1d39900b03e7f8b2859ad9b24097bfee55475438733120de'
 raw=read(b)['M_M_Automotive_DXF_LCC_v9_10_133']
 def walk(c):
     for k in c.co_consts:

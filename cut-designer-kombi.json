@@ -8,6 +8,23 @@
       ],
       "freigabe": "freigegeben",
       "format": "zip",
+      "version": "1.3.59",
+      "sha256": "5bf9fc11fc6063d7f618c925419505d3537504a00556eebf8d60315f47d1d436",
+      "exe_sha256": "ecf723b096a5f8c549b1c23e355a2145b684edafd5568fc4557125fedf11a716",
+      "installation_getestet": true,
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cut-designer-kombi-v1.3.59/Cut_Designer_Kombi_1.3.59.zip",
+      "aenderungen": [
+        "Beim freien Zeichnen bleibt die Mausposition sichtbar: Zeiger oder Fadenkreuz.",
+        "Enter beendet die aktuelle Linie, das Rechteck oder den Linienzug, statt eine weitere Form zu starten. Maßeingabe mit Enter bleibt möglich."
+      ]
+    },
+    {
+      "app_id": "cut-designer-kombi",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
       "version": "1.3.58",
       "sha256": "c71ff56bace24c6b0c2deee5e85359f0b73f92f44e00f306bf8024dcbd116ebf",
       "exe_sha256": "f036f2623795a9017a9dd604324b6969c50d127f4b67248bf517eaea660d5db6",

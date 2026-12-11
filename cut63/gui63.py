@@ -153,7 +153,13 @@ with tempfile.TemporaryDirectory(prefix="Cut42-test-") as tmp:
             assert getattr(app,'_pocket_gain_mm',0)>45,vars(app).get('_last_nest_strategy')
             app.draw();root.update()
             pi=max(range(len(app.placements)),key=lambda i:app._placement_contour_geometry(app.placements[i]).bounds[2])
+            # Put one test part in the verified free scrap for a legal continuous
+            # drag. Dragging a nested host directly to the right can correctly
+            # stop against the strip currently sitting in its notch.
             p=app.placements[pi]
+            assert all(app._manual_position_valid(pi,x,800.) for x in (1670.,1720.,1770.,1820.,1870.))
+            p.update(x=1670.,y=800.)
+            app.draw();root.update()
             old=(p['x'],p['y'])
             inside=app._placement_contour_geometry(p).representative_point()
             ax,ay=app._screen_to_sheet(0,0);bx,by=app._screen_to_sheet(100,100)

@@ -101,7 +101,7 @@ def choose(popup):
 def confirm(p,yes):
     d=wait(lambda:window(p,lambda h:txt(classname,h)=='#32770' and 'Auswahl bereinigen' in txt(title,h)),
            'Keep-selection confirmation did not appear')
-    lines=' '.join(txt(title,q) for q in child_controls(d))
+    lines=' '.join(get(q) for q in child_controls(d))
     assert '5 markierte Elemente' in lines and '2 NICHT markierte' in lines,lines
     assert 'STRG + Z' in lines
     dobutton(d,6 if yes else 7)
@@ -109,7 +109,18 @@ def confirm(p,yes):
     idle()
 def compare(e,expected_edges):
     assert post(e,0x805C,0,0)
-    d=wait(lambda:next(iter(inbox.glob('*.dxf')),None),'DXF handoff missing')
+    def outcome():
+        f=next(iter(inbox.glob('*.dxf')),None)
+        if f:return ('dxf',f)
+        dialog=window(p,lambda h:txt(classname,h)=='#32770' and
+                      'optional' in txt(title,h) and 'DXF exportieren' in txt(title,h))
+        return ('degrees-warning',dialog) if dialog else None
+    status,d=wait(outcome,'Neither a DXF handoff nor the optional scale warning appeared')
+    if status!='dxf':
+        # This is known synthetic millimetre geometry. Confirm the standard
+        # optional warning; the DXF is only written to the disposable test inbox.
+        dobutton(d,6)
+        d=wait(lambda:next(iter(inbox.glob('*.dxf')),None),'DXF not generated after standard scale warning')
     idle(.2)
     # Native writer uses LF or CRLF and creates only actual DXF entities.
     k=d.read_text(encoding='ascii',errors='replace').splitlines()

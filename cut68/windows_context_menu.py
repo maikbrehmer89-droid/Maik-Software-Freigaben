@@ -113,8 +113,8 @@ def compare(e,expected_edges):
         f=next(iter(inbox.glob('*.dxf')),None)
         if f:return ('dxf',f)
         dialog=window(p,lambda h:txt(classname,h)=='#32770' and
-                      'optional' in txt(title,h) and 'DXF exportieren' in txt(title,h))
-        return ('degrees-warning',dialog) if dialog else None
+                      (txt(title,h)=='Maßstab nicht geprüft' or ('optional' in txt(title,h) and 'DXF exportieren' in txt(title,h))))
+        return ('scale-warning',dialog) if dialog else None
     status,d=wait(outcome,'Neither a DXF handoff nor the optional scale warning appeared')
     if status!='dxf':
         # This is known synthetic millimetre geometry. Confirm the standard

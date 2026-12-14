@@ -159,9 +159,17 @@ try:
     compare(e,edges+extra)
     choose(popup(p,e,x,(y0+y1)//2));confirm(p,True)
     compare(e,edges)
+    # The scale confirmation from the prior capture may leave keyboard focus
+    # on the test host. Restore it by clicking the real drawing canvas.
+    move(e,x+185,(y0+y1)//2)
+    mouseclick(2)
+    idle(.16)
     keybd(0x11,0,0,0)
-    try:idle(.12);tap(ord('Z'))
-    finally:keybd(0x11,0,2,0);idle()
+    try:
+        idle(.12)
+        tap(ord('Z'))
+    finally:
+        keybd(0x11,0,2,0);idle()
     compare(e,edges+extra)
     assert hashlib.sha256(fixture.read_bytes()).digest()==original
     print('PASS: actual context menu, cancellation, No, Yes, exact hole and contours, Ctrl+Z, original DXF unchanged',flush=True)

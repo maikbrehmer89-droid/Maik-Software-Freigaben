@@ -194,6 +194,7 @@ def install(shell,create=None):
                 return
             saved_placement={k:int(original.get(k) or 0) for k in ("y","height")}
             panel.place(x=0,y=0,relwidth=1)
+            panel.update_idletasks()
             offset=panel.winfo_reqheight()
             shell.cad_host.place_configure(y=int(original.get("y") or 0)+offset,
                                           height=int(original.get("height") or 0)-offset)

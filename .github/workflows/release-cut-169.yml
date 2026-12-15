@@ -47,7 +47,7 @@ jobs:
           python windows69.py "$d/CADDesignerEmbedded.exe" "$d/CADDesigner2D-1.3.69.exe" "$d/langloch-test"
           python ../cut68/windows_context_menu.py "$d/CADDesignerEmbedded.exe" "$d/context-menu-test"
           python ../cut68/windows_additive_controls.py "$d/CADDesignerEmbedded.exe" "$d/old-langloch-test" "$d/unused.dxf"
-          python ../cut68/extract_updater.py "$d/old/CADDesigner2D.exe" "$d/KombiUpdate.ps1"
+          python extract_updater.py "$d/old/CADDesigner2D.exe" "$d/KombiUpdate.ps1"
           Pop-Location
           $m=Get-Content "$d/candidate.json" -Raw | ConvertFrom-Json
           $hash=(Get-FileHash "$d/$asset").Hash.ToLowerInvariant()

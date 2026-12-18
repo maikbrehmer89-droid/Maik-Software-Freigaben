@@ -8,6 +8,23 @@
       ],
       "freigabe": "freigegeben",
       "format": "zip",
+      "version": "1.3.71",
+      "sha256": "ef53592c3ed94a6234975c98a7b7042d6f56ecdf4a1ab25d39f5ebc0107d38a7",
+      "exe_sha256": "53165883bbbc6340f5a1eed098862c5355781c8dbbe04e815c03d8c3dd3e4d4d",
+      "installation_getestet": true,
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cut-designer-kombi-v1.3.71/Cut_Designer_Kombi_1.3.71.zip",
+      "aenderungen": [
+        "Druckvorschau in M&M/Nesting: alle Tafeln direkt als PDF speichern.",
+        "Drucken und Browseransicht bleiben verfügbar."
+      ]
+    },
+    {
+      "app_id": "cut-designer-kombi",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
       "version": "1.3.70",
       "sha256": "d9bbc7a770908f7c29e7b93a9c5d7b5ffa8778e00d1db6df86d08cb2f4a5ef20",
       "exe_sha256": "bae0e8d40a4e846741168d1c40e056c88eeb4e4d7ec8fe814fa693a807b7ebd3",

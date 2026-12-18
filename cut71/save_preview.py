@@ -65,7 +65,7 @@ def bind(batches, commit_print_options, drawing, material, program, self, status
                     raise ValueError("Unbekannte Textoption in der Druckvorschau")
                 if not text:
                     return
-                size = max(abs(float(font[1])), 7) * 3.55
+                size = max(abs(float(font[1])), 7) * 2.70
                 lines = str(text).split("\n")
                 # Tk anchors the text block; the SVG y coordinate is a baseline.
                 offset = 0.88 * size if anchor.startswith("n") else (

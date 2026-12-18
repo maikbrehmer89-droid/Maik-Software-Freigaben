@@ -41,7 +41,7 @@ jobs:
           python test71.py "$d/CADDesigner2D-1.3.71.exe"
           python windows_package_smoke.py "$d/CADDesigner2D-1.3.71.exe" "$d/smoke-normal"
           python ../cut68/extract_editor.py "$d/CADDesigner2D-1.3.71.exe" "$d/CADDesignerEmbedded.exe"
-          python ../cut70/extract_updater.py "$d/old/CADDesigner2D.exe" "$d/KombiUpdate.ps1"
+          python extract_updater.py "$d/old/CADDesigner2D.exe" "$d/KombiUpdate.ps1"
           Pop-Location
           $m=Get-Content "$d/candidate.json" -Raw | ConvertFrom-Json
           $hash=(Get-FileHash "$d/$asset").Hash.ToLowerInvariant()

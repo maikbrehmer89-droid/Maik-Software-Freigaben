@@ -1,0 +1,56 @@
+name: Kombi 1.3.74 Windows-Abnahme und Release
+on:
+  push:
+    branches: [release/kombi-174-windows-qa]
+    paths: ['.github/workflows/publish-kombi-1.3.74.yml','.release-inputs/kombi-1.3.74/**']
+permissions:
+  contents: write
+jobs:
+  verify-then-publish:
+    runs-on: windows-2022
+    timeout-minutes: 18
+    steps:
+      - name: Fetch exact release inputs
+        shell: pwsh
+        run: |
+          git clone --quiet --single-branch --branch release/kombi-174-windows-qa --no-tags "https://github.com/$env:GITHUB_REPOSITORY.git" prepared
+          if ($LASTEXITCODE -ne 0) { throw 'Input fetch failed' }
+          git -C prepared checkout --quiet --detach $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { throw 'Checkout failed' }
+      - name: Rebuild pinned exact package
+        shell: pwsh
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP 'kombi-174'
+          New-Item -ItemType Directory -Path $out | Out-Null
+          $src = 'https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cut-designer-kombi-v1.3.73/Cut_Designer_Kombi_1.3.73.zip'
+          curl.exe -fLsS --retry 2 --max-time 150 $src -o "$out/base73.zip"
+          if ($LASTEXITCODE -ne 0) { throw 'Old release download failed' }
+          py -3.12 "prepared/.release-inputs/kombi-1.3.74/package-and-verify.py" $out
+          if ($LASTEXITCODE -ne 0) { throw 'Package verification failed' }
+      - name: Verify the shipped print overlay in Windows Tk
+        shell: pwsh
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP 'kombi-174'
+          Copy-Item 'prepared/.release-inputs/kombi-1.3.74/print-tk-smoke.py' $out
+          py -3.12 "$out/print-tk-smoke.py"
+          if ($LASTEXITCODE -ne 0) { throw 'Print feature test failed' }
+      - name: Native Win64 installation startup backup and automatic recovery
+        shell: powershell
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP 'kombi-174'
+          & "$out/verify.ps1" -BaselineExe "$out/baseline.exe" -CandidateExe "$out/candidate.exe" -CandidateZip "$out/Cut_Designer_Kombi_1.3.74.zip"
+          if (!$?) { throw 'Windows install test failed' }
+      - name: Build and verify independent rollback tool
+        shell: powershell
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP 'kombi-174'
+          & "prepared/.release-inputs/kombi-1.3.74/recovery.ps1" -Out $out
+          if (!$?) { throw 'Windows rollback tool test failed' }
+      - name: Publish only after Windows tests pass
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP 'kombi-174'
+          gh release create cut-designer-kombi-v1.3.74 "$out/Cut_Designer_Kombi_1.3.74.zip" "$out/Kombi_1.3.74_Rueckkehr.zip" --repo "$env:GITHUB_REPOSITORY" --target "$env:GITHUB_SHA" --latest=false --title 'Cut Designer Kombi 1.3.74' --notes 'Druckvorschau: frei platzierbare, bearbeitbare Texte und einstellbare Schriftgröße je Text. Die Programmnummer erscheint größer und ist einstellbar. 3D unverändert. Windows-Installation, Start und Rückkehr in einer separaten Testinstallation geprüft.'
+          if ($LASTEXITCODE -ne 0) { throw 'Release was not sent' }

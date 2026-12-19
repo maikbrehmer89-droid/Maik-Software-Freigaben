@@ -8,6 +8,24 @@
       ],
       "freigabe": "freigegeben",
       "format": "zip",
+      "version": "1.3.73",
+      "sha256": "fafbd67d447bd92423870d5df372f08c9024c69eee49b806891b14455e86bdca",
+      "exe_sha256": "b88abe7a76d4baffb489b4416f659f34d27702b8a50238a62b67084803454f67",
+      "installation_getestet": true,
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cut-designer-kombi-v1.3.73/Cut_Designer_Kombi_1.3.73.zip",
+      "aenderungen": [
+        "DWFX-Dateien per Explorer-Doppelklick direkt in der 3D-Ansicht öffnen, nach einmaliger Windows-Zuordnung.",
+        "Linke Teileliste startet eingeklappt. Teile-PDF für Schrauben, Unterlegscheiben und Muttern.",
+        "Freier Drucktext und erkannte DXF-Gravuren in der Nesting-Druckvorschau und im PDF. Die vorige Programmdatei bleibt bei der Installation als Sicherung erhalten."
+      ]
+    },
+    {
+      "app_id": "cut-designer-kombi",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
       "version": "1.3.72",
       "sha256": "65f4bc09fdf941193f473630255f2dee4d28d75badf800cfae083fe44f1d31e1",
       "exe_sha256": "e2586f28baf5f82f071b5ae32491cd2388a35700824d85ced7eb295c44678731",

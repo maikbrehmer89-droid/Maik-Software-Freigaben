@@ -8,6 +8,24 @@
       ],
       "freigabe": "freigegeben",
       "format": "zip",
+      "version": "1.3.72",
+      "sha256": "65f4bc09fdf941193f473630255f2dee4d28d75badf800cfae083fe44f1d31e1",
+      "exe_sha256": "e2586f28baf5f82f071b5ae32491cd2388a35700824d85ced7eb295c44678731",
+      "installation_getestet": true,
+      "download_url": "https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cut-designer-kombi-v1.3.72/Cut_Designer_Kombi_1.3.72.zip",
+      "aenderungen": [
+        "Neuer Reiter „CAD Designer 3D“: eigene DWFX-Baugruppen lokal öffnen und ansehen.",
+        "Verbindungsteile aus DWFX als PDF ausgeben, mit Stückzahlen für die gewählte Fahrzeuganzahl.",
+        "Blechkonturen als 2D-Prüfkopie ansehen, ohne die ursprüngliche Zeichnung zu ändern."
+      ]
+    },
+    {
+      "app_id": "cut-designer-kombi",
+      "plattformen": [
+        "windows-x64"
+      ],
+      "freigabe": "freigegeben",
+      "format": "zip",
       "version": "1.3.71",
       "sha256": "ef53592c3ed94a6234975c98a7b7042d6f56ecdf4a1ab25d39f5ebc0107d38a7",
       "exe_sha256": "53165883bbbc6340f5a1eed098862c5355781c8dbbe04e815c03d8c3dd3e4d4d",

@@ -1,0 +1,28 @@
+{
+  "base": "53165883bbbc6340f5a1eed098862c5355781c8dbbe04e815c03d8c3dd3e4d4d",
+  "candidate": "e2586f28baf5f82f071b5ae32491cd2388a35700824d85ced7eb295c44678731",
+  "base_zip": "ef53592c3ed94a6234975c98a7b7042d6f56ecdf4a1ab25d39f5ebc0107d38a7",
+  "delta": "4baa76091febbc2e0c5ccc6ece133648b6985882a2f2f69e14d33f6cefec6e20",
+  "pieces": [
+    [
+      0,
+      0,
+      405399
+    ],
+    [
+      1,
+      0,
+      233519
+    ],
+    [
+      0,
+      586650,
+      124454560
+    ],
+    [
+      1,
+      233519,
+      894853
+    ]
+  ]
+}

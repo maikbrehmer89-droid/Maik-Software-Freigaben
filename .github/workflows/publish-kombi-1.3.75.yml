@@ -1,0 +1,66 @@
+name: CAD Designer Kombi 1.3.75
+on:
+  push:
+    branches: [release/kombi-175-f98f2cb]
+    paths: ['.github/workflows/publish-kombi-1.3.75.yml','.release-package/kombi-1.3.75/**']
+permissions:
+  contents: write
+concurrency:
+  group: publish-kombi-1-3-75
+  cancel-in-progress: false
+jobs:
+  verify-and-publish:
+    runs-on: windows-2022
+    timeout-minutes: 14
+    steps:
+      - name: Fetch pinned binary inputs
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          git clone --quiet --single-branch --branch release/kombi-175-f98f2cb --no-tags "https://github.com/$env:GITHUB_REPOSITORY.git" prepared
+          if ($LASTEXITCODE -ne 0) { throw 'Input fetch failed' }
+          git -C prepared checkout --quiet --detach $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned revision not found' }
+          $o=Join-Path $env:RUNNER_TEMP 'kombi-175'
+          New-Item -ItemType Directory -Path $o | Out-Null
+          curl.exe -fLsS --retry 2 --max-time 150 'https://github.com/maikbrehmer89-droid/Maik-Software-Freigaben/releases/download/cut-designer-kombi-v1.3.74/Cut_Designer_Kombi_1.3.74.zip' -o (Join-Path $o 'base.zip')
+          if($LASTEXITCODE -ne 0){throw 'Pinned baseline download failed'}
+          py -3.12 "prepared/.release-package/kombi-1.3.75/assemble-package.py" "prepared/.release-package/kombi-1.3.75" $o
+          if($LASTEXITCODE -ne 0){throw 'Binary and archive verification failed'}
+      - name: Verify native startup before publishing
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $o=Join-Path $env:RUNNER_TEMP 'kombi-175'
+          $exe=Join-Path $o 'verified.exe'
+          if((Get-FileHash -LiteralPath $exe).Hash -ine 'f98f2cb934d1f6215a0c5a63931ec8c4cef6dd1dc3ff31ba2337d0f085aea6a3'){throw 'Wrong executable'}
+          $prof=Join-Path $o 'ProbeProfile'
+          foreach($d in @('Desktop','Downloads','AppData\Local','AppData\Roaming','Temp')){New-Item -ItemType Directory -Path (Join-Path $prof $d) -Force | Out-Null}
+          $env:USERPROFILE=$prof;$env:HOME=$prof
+          $env:LOCALAPPDATA=Join-Path $prof 'AppData\Local';$env:APPDATA=Join-Path $prof 'AppData\Roaming'
+          $env:TEMP=Join-Path $prof 'Temp';$env:TMP=$env:TEMP
+          $token=[guid]::newguid().ToString('N')
+          $mark=Join-Path $env:TEMP "CutUpdate-$token"
+          New-Item -ItemType Directory -Path $mark | Out-Null
+          $env:CUT_UPDATE_READY_TOKEN=$token
+          $p=Start-Process -FilePath $exe -WorkingDirectory $o -WindowStyle Hidden -PassThru
+          $until=[DateTime]::UtcNow.AddSeconds(60)
+          $confirmed=$false
+          while([DateTime]::UtcNow -lt $until){
+            if($p.HasExited){throw "Runner startup stopped with exit $($p.ExitCode)"}
+            $ready=Join-Path $mark 'ready'
+            if((Test-Path -LiteralPath $ready -PathType Leaf) -and (Get-Content -LiteralPath $ready -Raw) -ceq '1.3.75'){$confirmed=$true;break}
+            Start-Sleep -Milliseconds 250
+          }
+          if(!$confirmed){throw 'The native test window did not report readiness'}
+          Write-Host 'Native 1.3.75 startup confirmed in clean test profile.'
+      - name: Publish exactly the verified program archive
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $o=Join-Path $env:RUNNER_TEMP 'kombi-175'
+          $zip=Join-Path $o 'Cut_Designer_Kombi_1.3.75.zip'
+          if((Get-FileHash -LiteralPath $zip).Hash -ine '2258c4df678a5fc67ca6652a5e1fd7a3d6d60d422ef708077a330132dced5b6c'){throw 'Wrong release asset'}
+          gh release create cut-designer-kombi-v1.3.75 "$zip" --repo "$env:GITHUB_REPOSITORY" --target "$env:GITHUB_SHA" --latest=false --title 'CAD Designer Kombi 1.3.75' --notes 'Verbesserter DWF/DWFx-Import, neue 3D-Mausbedienung und separate 2D-Arbeitskopie aus bestätigten DXF-Einzelzeichnungen. Die Updateprüfung startet nur auf manuelle Anforderung. Die 3D-Teilzuordnung und der vollständige EBB-Abgleich sind nicht als fertig freigegeben. Keine Produktionsdaten im Paket.'
+          if($LASTEXITCODE -ne 0){throw 'Release upload failed'}
